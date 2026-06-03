@@ -1,0 +1,50 @@
+@host = http://localhost:5131
+
+### Fetch pre-arrival status — not found
+GET {{host}}/api/pre-arrival/ABC9999/status
+Accept: application/json
+
+### Fetch pre-arrival status — profile-complete reservation
+GET {{host}}/api/pre-arrival/ABC123/status
+Accept: application/json
+
+### Read pre-arrival profile
+GET {{host}}/api/pre-arrival/ABC123/profile
+Accept: application/json
+
+### Update pre-arrival profile — full replacement of the mutable slice
+PUT {{host}}/api/pre-arrival/ABC123/profile
+Content-Type: application/json
+
+{
+  "firstName": "Ava",
+  "lastName": "Stone",
+  "email": "ava.stone@example.com",
+  "phone": "555-0100",
+  "occupants": [
+    { "firstName": "Mia", "lastName": "Stone", "dateOfBirth": "2015-06-01" }
+  ],
+  "contactPreferences": { "preferSms": true, "preferEmail": true, "preferPhone": false },
+  "travelDocuments": [
+    { "documentType": "PASSPORT", "documentNumber": "X1234567", "expiryDate": "2030-01-01" }
+  ],
+  "consentToTerms": true,
+  "marketingOptIn": false
+}
+
+### Mark ready for arrival
+POST {{host}}/api/pre-arrival/ABC123/ready
+
+### Conflict — mark ready while the profile is still incomplete (DEF456 is seeded pending)
+POST {{host}}/api/pre-arrival/DEF456/ready
+
+### Conflict — reservation already marked ready (GHI789 is seeded ready)
+POST {{host}}/api/pre-arrival/GHI789/ready
+
+### Not found — unknown reservation code
+GET {{host}}/api/pre-arrival/NOPE99/status
+Accept: application/json
+
+### Validation error — blank reservation code
+GET {{host}}/api/pre-arrival/%20/status
+Accept: application/json

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PreArrivalCheckIn.Application\PreArrivalCheckIn.Application.csproj" />
+    <ProjectReference Include="..\PreArrivalCheckIn.Domain\PreArrivalCheckIn.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PreArrivalCheckIn.Infrastructure.Tests" />
+  </ItemGroup>
+
+</Project>
